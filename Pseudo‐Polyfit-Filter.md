@@ -1,6 +1,6 @@
 The Pseudo-Polyfit Filter is a pre-transform plugin, which means it operates on tablet coordinates. For the average user's case, it should apply **before** almost all other pre-transform plugins, as it relies heavily on raw tablet data, more so than Noise Compensation. The plugin is synchronous.
 
-The plugin uses a little trick where for evenly spaced points in time, a weighted sum of the last position values using pre-computed weights for a specific amount of samples and derivatives taking far less than a microsecond matches the output of a polynomial fit that is then evaluated at t=0, which takes much more time even at a smaller amount of samples and derivatives, scaling even greater with samples and derivatives. Because of this optimization, quite a few fits can be done in one report with little impact on performance.
+The plugin uses a little trick where for evenly spaced points in time, a weighted sum of values using pre-computed weights for a specific amount of samples and derivatives taking far less than a microsecond matches the output of a polynomial fit that is then evaluated at t=0, which takes much more time even at a smaller amount of samples and derivatives, scaling even greater with samples and derivatives. Because of this optimization, quite a few fits can be done in one report with little impact on performance.
 
 ### Filter Character
 This setting looks better up here. It lerps the output between the position filter (0.0) and the velocity filter (1.0). If one of those values is exactly picked, the other will not even run.
