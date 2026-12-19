@@ -1,0 +1,3 @@
+Area Rounding is a post-transform plugin, which means it operates on screen coordinates. It only works in Absolute Mode.
+
+The filter is very simple; it operates on the cursor's distance from the center. [This graph](https://www.desmos.com/calculator/gb2opwa9ll) may help with understanding. A power setting above 1 can be thought of as being like a normal Circular Area mapping, while a setting below 1 can be thought of as an inverse mapping.
