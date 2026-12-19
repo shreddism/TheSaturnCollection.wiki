@@ -1,4 +1,4 @@
-The Post-Processing filter is a post-transform plugin, which means that it acts on screen coordinates, and after all pre-transform plugins. Most of the functions of this filter only work on Absolute Mode.
+The Post-Processing filter is a post-transform plugin, which means that it acts on screen coordinates, and after all pre-transform plugins. This filter only work on Absolute Mode, which is somewhat of an oversight, because Forced Pressure Send Chatter could work on Relative mode, but no other functions do.
 
 This filter contains some miscellaneous things that can be done to the output. They are hopefully self-explanatory, but this is how the settings' functions were inspired.
 
