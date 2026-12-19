@@ -18,4 +18,4 @@ Decreases the internal Noise Amount value and increases the internal Correction 
 ### Timing Variance Severity
 Multiplies the doubt threshold in the direction of movement when the movement is large.
 
-The rest of the settings are explained in the tooltips.
+_(The rest of the settings are explained in the tooltips.)_
