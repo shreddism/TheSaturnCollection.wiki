@@ -2,8 +2,10 @@ The Pseudo-Polyfit Filter is a pre-transform plugin, which means it operates on 
 
 The plugin uses a little trick where for evenly spaced points in time, a weighted sum of values using pre-computed weights for a specific amount of samples and derivatives taking far less than a microsecond matches the output of a polynomial fit that is then evaluated at t=0, which takes much more time even at a smaller amount of samples and derivatives, scaling even greater with samples and derivatives. Because of this optimization, quite a few fits can be done in one report with little impact on performance.
 
+Settings-wise, the number derivatives and samples grow hand-in-hand, and the number of samples should be more than 1 above the number of derivatives for the filter to actually do something, otherwise the filter just spits out the input.
+
 ### Filter Character
-This setting looks better up here. It lerps the output between the position filter (0.0) and the velocity filter (1.0). If one of those values is exactly picked, the other will not even run.
+This filter lerps the output between the output of the position filter (0.0) and the output of the velocity filter (1.0). This setting picks between them. If one of those values is exactly picked, the other will not even run.
 
 ## Position Filter
 The filter subtracts a fulcrum position within the sample range close to the latest position from all sample positions. then rotates all sample positions about the origin by the inverted angle from the fulcrum position to the latest position. This is for if Dynamic Threshold is being used, which makes it so different fits can be used for the approximate magnitude and direction of movement. Then, it does its fitting, rotates it back by the angle, and adds the fulcrum position back.
